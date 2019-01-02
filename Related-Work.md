@@ -12,7 +12,13 @@
    （基于目标故障注入的分布式系统故障诊断）  
     本文基于openstack 的云平台，也是自动注入故障类型，建立分布式系统故障数据库，  
     当生产环境出现了故障，就在数据库里面匹配故障。基于新故障注入技术 ，研究出一种目标故障注入工具（TFI)  
-限制和讨论部分文中如此描述：如果生产环境中的故障类型不是我们在故障注入中适应到的类型的一部分，我们的方法可能无法准确的给出故障根源（if the fault type in production is not one of the types we used in the fault injection, our method will not be able to provide accurate root cause of the problem.）  
+限制和讨论部分文中如此描述：如果生产环境中的故障类型不是我们在故障注入中适应到的类型的一部分，我们的方法可能无法准确的给出故障根源（if the fault type in production is not one of the types we used in the fault injection, our method will not be able to provide accurate root cause of the problem.）    
+    本文介绍了一种将故障注入和数据分析相结合的分布式系统故障诊断自动化方法。作者使用故障注入来填充目标分布式系统的故障数据库。当从生产环境报告故障时，查询数据库来匹配最相似的故障。基于相似故障产生相似故障的假设，作者使用来自匹配故障的信息作为提示来定位所报告故障的实际根本原因。   
+    与我们的研究相似点：
+    1. 作者用到了分布式链路监控工具
+    2. 作业的故障定位主要使用Trace
+    3. 作者有对故障进行分类
+    4. 预测生产系统的故障  
 
 ### Microscope： Pinpoint Performance Issues with Causal Graphs in Micro-service Environments
    （显微镜：在因果图中查明微服务环境的性能问题）  
@@ -22,7 +28,7 @@
     3. 原因推断  
     其中为了模拟pod 性能的问题，考虑了三种方式：  
     1. CPU 耗尽， 使用了一个用于POSIX系统的故意简单的工作负载生成器，用于耗尽注入容器中的CPU资源;  
-    2. NetworkJam：我们使用Linux中的流量控制工具“tc”来延迟网络数据包;   
+    2. NetworkJam：我们使用Linux中的流量控制工具"tc"来延迟网络数据包;   
     3. Container Pause：为了模拟服务实例的挂断状态，我们使用Docker的“PAUSE”命令暂停容器。  
    为了评估Mircoscope的有效性，上述每个故障将在每个服务实例中注入5次以上，持续1分钟。故障喷射总数为240  
 
