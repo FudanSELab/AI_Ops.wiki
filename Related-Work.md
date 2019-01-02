@@ -1,0 +1,42 @@
+### FD4C: Automatic Fault Diagnosis Framework for Web Applications in Cloud Computing
+   （FD4C：云计算中Web应用程序的自动故障诊断框架）  
+    基于云环境自动故障诊断框架，也用到特征选择等， 主要关注两种类型的故障：  
+        1. 内部故障（例如，CPU占用，内存泄漏，磁盘故障和网络故障）  
+        2. 由工作负载激增引起的性能异常  
+    discuess 部分中也谈到了注入故障，与故障相关的指标，自动诊断，半监督机器学习等  
+
+### Failure Diagnosis for Distributed Systems Using Targeted Fault Injection
+   （基于目标故障注入的分布式系统故障诊断）  
+    本文基于openstack 的云平台，也是自动注入故障类型，建立分布式系统故障数据库，  
+    当生产环境出现了故障，就在数据库里面匹配故障。基于新故障注入技术 ，研究出一种目标故障注入工具（TFI)  
+限制和讨论部分文中如此描述：如果生产环境中的故障类型不是我们在故障注入中适应到的类型的一部分，我们的方法可能无法准确的给出故障根源（if the fault type in production is not one of the types we used in the fault injection, our method will not be able to provide accurate root cause of the problem.）  
+
+### Microscope： Pinpoint Performance Issues with Causal Graphs in Micro-service Environments
+   （显微镜：在因果图中查明微服务环境的性能问题）  
+    本文实验分为三个阶段：  
+    1. 数据收集  
+    2. 因果图构建  
+    3. 原因推断  
+    其中为了模拟pod 性能的问题，考虑了三种方式：  
+    1. CPU 耗尽， 使用了一个用于POSIX系统的故意简单的工作负载生成器，用于耗尽注入容器中的CPU资源;  
+    2. NetworkJam：我们使用Linux中的流量控制工具“tc”来延迟网络数据包;   
+    3. Container Pause：为了模拟服务实例的挂断状态，我们使用Docker的“PAUSE”命令暂停容器。  
+   为了评估Mircoscope的有效性，上述每个故障将在每个服务实例中注入5次以上，持续1分钟。故障喷射总数为240  
+
+### CauseInfer: Automatic and distributed performance diagnosis with hierarchical causality graph in large distributed systems
+  （CauseInfer：在大型分布式系统中使用分层因果图进行自动和分布式性能诊断）  
+    主要讲的是运行时环境变化，导致的性能问题  
+   以上两篇，相关工作部分可以参考：  
+    1. 基于日志的方法  
+    2. 基于跟踪trace的方法  
+    3. 基于签名的方法  
+    4. 基于依赖图的方法  
+
+### Generating Realistic Logically Unreasonable Faulty Data for Fault Injection
+   （为故障注入生成真实的逻辑上不合理的故障数据）  
+    这篇文章谈到了故障注入策略，引入了三种不同的约束否定策略用于故障注入，即否定原子约束，否定CNF子句，否定整体约束，并通过实验研究来研究它们的有效性。此外，本文还提出了一种最小约束变量松弛技术，以确保新生成的故障数据尽可能接近原始正常输入，因此可能更加真实。  
+    
+### Self-adaptive cloud monitoring with online anomaly detection
+   (具有在线异常检测的自适应云监控)  
+    本文基于云系统，提出分析有代表性的监控指标，以及计算了特征向量的偏差使用PCA估算异常度表征运行状态并预测故障的可能性,
+    并根据可靠性模型，动态调整指标和收集周期， 该方法可以有效的提高异常检测的准确性和及时性。  
